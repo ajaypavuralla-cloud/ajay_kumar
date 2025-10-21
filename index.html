@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Kumar | Portfolio</title>
+    <script>
+      // Early auth guard: redirect unauthenticated users to login
+      (function(){
+        try {
+          if (!localStorage.getItem('authUser')) {
+            window.location.replace('login.html');
+          }
+        } catch (e) {
+          window.location.replace('login.html');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="stles.css">
+    <script src="config.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="background-video-1.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+    <header>
+        <h1>Welcome to My Portfolio</h1>
+
+    <a href="#about" class="nav-link">
+        <BUTTON class="button">
+            About
+        </BUTTON>
+    </a>
+    <a href="#skills" class="nav-link">
+        <BUTTON class="button">
+            skills
+        </BUTTON>
+    </a>
+    <a href="#projects" class="nav-link">
+        <BUTTON  class="button">
+            Projects
+        </BUTTON>
+    </a>
+    <a href="#contact" class="nav-link">
+        <BUTTON  class="button">
+            Contact
+        </BUTTON>
+    </a>
+    <a href="https://www.linkedin.com/in/ajay-kumar-pavuralla-85020b2b3" rel="noopener noreferrer">
+        <BUTTON class="button">
+            LinkedIn
+        </BUTTON>
+    </a>
+    <button id="logoutBtn" class="button">Logout</button>
+ </header>
+
+ <main>
+    <section id="about">
+    <h1>Ajay Kumar</h1>
+    <img src="Dp_image.jpg" alt="">
+    <p>Iam a passionate web developer with a focus on front-end technology.</p>
+    <p>Iam currently Studying B-TECH 3rd year in <em> Kalasalingam Unviersity </em>Krishnan kovil.</p>
+    <p>I have learnt web Development.</p>
+    <p><a href="https://www.linkedin.com/in/ajay-kumar-pavuralla-85020b2b3" target="_blank" rel="noopener noreferrer">You can <strong>Click here</strong> to checkout What I have learnt in HTML CSS JS.</a></p>
+    </section>
+    <section id="skills">
+    <h1 class="skills">My Skils</h1>
+    <ol>
+        <li class="python">Python Basics</li>
+        <li>HTML Basics</li>
+        <li>CSS Basics</li>
+        <li>JavaScript</li>
+    </ol></section>
+
+    <section id="projects">
+        <h1>Projects</h1>
+        <p>Automatic cleaning machine<br>
+            E-comerce Cart</p> 
+        <p>Bank managemant<br>
+            Automatic Accident Avoiding Car</p><br>
+
+    </section>
+    <section id="contact">
+        <h1 class="contact">Contact Me</h1>
+    <p>Feel free to get in touch with me using form below:</p>
+    <form action="" id="contactForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="field row-2">
+          <span class="group-label">Choose your gender</span>
+          <div class="inline-group">
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male" class="chip">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female" class="chip">Female</label>
+          </div>
+        </div>
+
+        <div class="field row-2">
+          <span class="group-label">Select your interest</span>
+          <div class="inline-group">
+            <input type="checkbox" id="coding" name="interests" value="coding">
+            <label for="coding" class="chip">Coding</label>
+            <input type="checkbox" id="reading" name="interests" value="reading">
+            <label for="reading" class="chip">Reading</label>
+          </div>
+        </div>
+
+        <div class="field row-2">
+          <label for="bio">Bio (up to 200 characters)</label>
+          <textarea id="bio" name="bio" maxlength="200" rows="4" placeholder="Tell me a bit about you..."></textarea>
+        </div>
+
+        <div class="actions row-2">
+          <button type="submit" class="submit">Send Message</button>
+        </div>
+      </div>
+    </form>
+    </section>
+ </main>
+    <button id="backToTop" class="fixedbutton">Top</button>
+
+    <footer>
+       <p>@ 2025 My Portfolio</p> 
+    </footer>
+   
+
+</body>
+</html>

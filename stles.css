@@ -1,0 +1,391 @@
+/* Reset some default styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+    padding-bottom: 100px;
+}
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -2; /* Push further back to place overlay above video */
+  object-fit: cover; /* Crops video nicely */
+}
+ 
+/* Soft overlay above video to blend content and improve contrast */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.45) 100%);
+  /* Optional blur for nicer blend on supported browsers */
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: -1; /* Between video (-2) and content (0) */
+  pointer-events: none;
+}
+
+/* Header */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+header .button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+header .button:hover {
+    background-color: #2980b9;
+}
+
+ a.nav-link { text-decoration: none; }
+
+ header .button.active {
+    background-color: #1f6fa5;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.6) inset;
+ }
+
+/* Helpers */
+.hidden { display: none !important; }
+
+/* JS controls visibility via .hidden class; no global hide rules to avoid conflicts */
+
+/* Main Content */
+main {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* Video mode: let the background video show through content */
+body.video-mode main {
+    background-color: rgba(255,255,255,0.08);
+    box-shadow: none;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+body.video-mode form {
+    background-color: rgba(236,240,241,0.25);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+body.video-mode header {
+    background-color: rgba(44, 62, 80, 0.65);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* Improve text visibility with glow when video background is showing */
+body.video-mode,
+body.video-mode main,
+body.video-mode section {
+  color: #f2f6ff;
+}
+
+body.video-mode h1,
+body.video-mode h2,
+body.video-mode h3 {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6), 0 0 8px rgba(52,152,219,0.35);
+}
+
+body.video-mode p,
+body.video-mode li,
+body.video-mode label,
+body.video-mode strong,
+body.video-mode em {
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+
+body.video-mode header h1 {
+  text-shadow: 0 2px 14px rgba(0,0,0,0.7), 0 0 10px rgba(255,255,255,0.25);
+}
+
+body.video-mode a { color: #d6e9ff; }
+body.video-mode a.nav-link { text-decoration: none; }
+
+body.video-mode .button {
+  background-color: rgba(52,152,219,0.85);
+  box-shadow: 0 0 12px rgba(52,152,219,0.4);
+}
+body.video-mode .button:hover {
+  background-color: rgba(41,128,185,0.95);
+  box-shadow: 0 0 18px rgba(52,152,219,0.55);
+}
+
+/* Form text and fields contrast in video mode */
+body.video-mode form label { color: #eef4ff; }
+body.video-mode input[type="text"],
+body.video-mode input[type="email"],
+body.video-mode textarea {
+  color: #ffffff;
+  background-color: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+body.video-mode input[type="text"]::placeholder,
+body.video-mode input[type="email"]::placeholder,
+body.video-mode textarea::placeholder {
+  color: rgba(255,255,255,0.75);
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 38px;
+    border-bottom: 2px solid #3498db;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* About Section */
+#about img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto;
+    border: 5px solid #3498db;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#about p {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Skills */
+#skills ol {
+    padding-left: 20px;
+}
+
+#skills li {
+    margin-bottom: 8px;
+}
+
+/* Projects */
+#projects p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Contact Form */
+form {
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Contact form new layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field textarea {
+  width: 100%;
+}
+
+.row-2 { grid-column: 1 / -1; }
+
+.inline-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Hide default radios/checkboxes but keep them accessible */
+.inline-group input[type="radio"],
+.inline-group input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #bdc3c7;
+  background: #fff;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+/* Checked states */
+input[type="radio"]:checked + label.chip,
+input[type="checkbox"]:checked + label.chip {
+  background: #3498db;
+  color: #fff;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52,152,219,0.25);
+}
+
+.group-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.actions { display: flex; justify-content: flex-end; }
+.actions .submit { padding: 12px 28px; font-size: 16px; }
+
+/* Video mode tuning for chips and layout */
+body.video-mode .chip { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.35); color: #eef4ff; }
+body.video-mode input[type="radio"]:checked + label.chip,
+body.video-mode input[type="checkbox"]:checked + label.chip { background: rgba(52,152,219,0.9); border-color: rgba(52,152,219,0.9); }
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+}
+
+form input[type="radio"],
+form input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+form .submit {
+    margin-top: 20px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+form .submit:hover {
+    background-color: #27ae60;
+}
+
+/* Fixed Button */
+.fixedbutton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+}
+
+.fixedbutton:hover {
+    background-color: #c0392b;
+}
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  main { max-width: 95%; padding: 20px; }
+  section h1 { font-size: 32px; }
+  header .button { padding: 10px 16px; font-size: 15px; }
+}
+
+@media (max-width: 768px) {
+  body { padding-bottom: 80px; }
+  /* Remove heavy background video/overlay on small screens for clarity */
+  #bg-video { display: none; }
+  body::before { display: none; }
+
+  /* Force solid backgrounds and normal text for readability */
+  body.video-mode main { background-color: #ffffff; border: none; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  body.video-mode header { background-color: #2c3e50; }
+  body.video-mode, body.video-mode main, body.video-mode section { color: #333; }
+  body.video-mode h1, body.video-mode h2, body.video-mode h3 { color: #2c3e50; text-shadow: none; }
+  body.video-mode p, body.video-mode li, body.video-mode label, body.video-mode strong, body.video-mode em { text-shadow: none; }
+
+  header { padding: 14px 8px; }
+  header h1 { font-size: 22px; line-height: 1.2; margin-bottom: 10px; }
+  header .button { display: inline-block; padding: 10px 14px; margin: 4px; font-size: 14px; }
+
+  main { padding: 14px; max-width: 100%; margin: 0; border-radius: 0; }
+  section { margin-bottom: 24px; }
+  section h1 { font-size: 26px; }
+
+  #about img { width: 180px; height: 180px; margin: 14px auto; }
+  #about p { font-size: 14px; }
+
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .actions { justify-content: stretch; }
+  .actions .submit { width: 100%; padding: 12px 18px; }
+
+  .chip { padding: 8px 12px; font-size: 14px; }
+
+  .fixedbutton { bottom: 14px; right: 14px; padding: 10px 16px; font-size: 14px; }
+}
